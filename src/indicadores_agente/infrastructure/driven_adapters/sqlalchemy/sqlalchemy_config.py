@@ -7,6 +7,7 @@ from collections.abc import AsyncIterator
 import wireup
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
 
+from indicadores_agente.infrastructure.driven_adapters.sqlalchemy.sqlalchemy_models import Base
 from indicadores_agente.infrastructure.driven_adapters.sqlalchemy.sqlalchemy_settings import (
     SQLAlchemySettings,
 )
@@ -17,6 +18,9 @@ async def sqlalchemy_engine(settings: SQLAlchemySettings) -> AsyncIterator[Async
     """Create the shared async engine; dispose it when the container closes."""
     engine = create_async_engine(settings.database_url, echo=settings.echo)
     try:
+        # Este servicio de ejemplo no usa migraciones: crea las tablas que falten al arrancar.
+        async with engine.begin() as conexion:
+            await conexion.run_sync(Base.metadata.create_all)
         yield engine
     finally:
         await engine.dispose()

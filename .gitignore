@@ -62,3 +62,9 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Base SQLite local de ejemplo
+*.db
+
+# Datos de cobertura de pytest
+.coverage

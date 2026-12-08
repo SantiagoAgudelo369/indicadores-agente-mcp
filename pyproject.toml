@@ -1,7 +1,7 @@
 [project]
 name = "indicadores_agente"
 version = "0.1.0"
-description = "Clean Architecture Python project"
+description = "Servidor MCP con los indicadores de un agente de atención, sobre SQLite y con datos de ejemplo"
 requires-python = ">=3.13"
 dependencies = [
     "wireup==2.13.0",
@@ -15,6 +15,7 @@ dependencies = [
 
 [project.scripts]
 indicadores-agente = "indicadores_agente.server:main"
+cargar-datos-ejemplo = "indicadores_agente.cargar_datos:main"
 
 [dependency-groups]
 test = [
