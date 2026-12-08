@@ -1,0 +1,1 @@
+"""Incidente domain model package."""

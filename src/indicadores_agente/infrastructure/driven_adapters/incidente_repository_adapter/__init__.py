@@ -1,0 +1,1 @@
+"""IncidenteRepository adapter package."""

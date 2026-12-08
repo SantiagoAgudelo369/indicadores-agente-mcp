@@ -1,0 +1,18 @@
+"""DatosEjemplo helper.
+
+Infrastructure-only: this helper may be injected into driven adapters and entry points only.
+It must never be injected into use cases or domain objects.
+"""
+
+from __future__ import annotations
+
+import wireup
+
+
+@wireup.injectable
+class DatosEjemplo:
+    """DatosEjemplo utility helper.
+
+    Registered with wireup; injectable in infrastructure layers (driven adapters, entry points).
+    Do NOT inject into use cases or domain — use a domain gateway instead.
+    """

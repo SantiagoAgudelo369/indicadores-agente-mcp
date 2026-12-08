@@ -1,0 +1,1 @@
+"""IndicadoresDia domain model package."""

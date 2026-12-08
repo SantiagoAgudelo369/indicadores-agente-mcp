@@ -1,0 +1,25 @@
+"""MCP server entrypoint — run with ``<pkg>-server`` or ``python -m <pkg>.server``."""
+
+from __future__ import annotations
+
+import uvicorn
+
+from indicadores_agente.application import app
+from indicadores_agente.application.config.config import settings
+
+
+def main() -> None:
+    """Start the MCP server via uvicorn.
+
+    The ASGI app is obtained from :func:`app.start_server` which wires the DI
+    container and mounts the FastMCP ``streamable_http_app``.
+    """
+    uvicorn.run(
+        app.start_server(),
+        host=settings.HOST,
+        port=settings.PORT,
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,50 @@
+"""Tests for indicadores_agente.application.app."""
+
+from __future__ import annotations
+
+from mcp.server.fastmcp import FastMCP
+from starlette.applications import Starlette
+from starlette.routing import Mount
+from starlette.testclient import TestClient
+
+from indicadores_agente.application import app as app_module
+
+
+def test_mcp_instance_is_fastmcp() -> None:
+    """The module-level mcp variable must be a FastMCP instance."""
+    assert isinstance(app_module.mcp, FastMCP)
+
+
+def test_start_server_returns_starlette() -> None:
+    """start_server() must return a Starlette ASGI application."""
+    server = app_module.start_server()
+    assert isinstance(server, Starlette)
+
+
+def test_start_server_has_routes() -> None:
+    """The returned Starlette app must expose at least one mounted route."""
+    server = app_module.start_server()
+    assert len(server.routes) > 0
+
+
+def test_lifespan_is_callable() -> None:
+    """lifespan must be a callable (async context manager factory)."""
+    assert callable(app_module.lifespan)
+
+
+def test_health_route_registered_once() -> None:
+    """Repeated start_server() calls must not duplicate the health route."""
+    app_module.start_server()
+    server = app_module.start_server()
+    mount = server.routes[0]
+    assert isinstance(mount, Mount)
+    health = [r for r in mount.routes if getattr(r, "path", None) == "/api/v1/health"]
+    assert len(health) == 1
+
+
+def test_health_route_reachable_through_start_server() -> None:
+    """The health route is not shadowed by the Mount('/')."""
+    client = TestClient(app_module.start_server())
+    response = client.get("/api/v1/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
