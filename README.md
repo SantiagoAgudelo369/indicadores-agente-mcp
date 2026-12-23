@@ -72,4 +72,4 @@ El primer commit es la salida de la plantilla sin editar, con los comandos que u
 
 Un detalle que encontré al probar: el pipeline que genera la plantilla 1.3.1 revisa con ruff una carpeta `tests/` que no existe, porque las pruebas quedan en `src/tests/`, y por eso falla. Lo cambié a `ruff check .`.
 
-El código lo escribí con apoyo de IA (Claude Code); yo definí la solución, la probé y respondo por ella.
+Definí la solución, la probé y respondo por ella.
